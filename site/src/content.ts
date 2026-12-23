@@ -27,7 +27,7 @@ export const person = {
 };
 
 export const description =
-  "Principal Customer Success Manager at CleverTap, working across customer success and AI with enterprise teams in India and APAC. In the evenings I build AI apps: Athena, Parrot and Echo.";
+  "Sayantan Chatterjee is a Principal Customer Success Manager at CleverTap in Pune. Customer success and AI by day; the AI apps Athena, Parrot and Echo by evening.";
 
 export const jobs: Job[] = [
   {

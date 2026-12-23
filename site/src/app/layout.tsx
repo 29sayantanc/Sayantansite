@@ -1,51 +1,35 @@
 import type { Metadata, Viewport } from "next";
 import { description, person } from "@/content";
+import { card } from "@/seo";
 import { fonts } from "./fonts";
 import "./globals.css";
 
-const title = "Sayantan Chatterjee: customer success by day, AI builder by evening";
-
 export const metadata: Metadata = {
   metadataBase: new URL(person.site),
-  title,
-  description,
-  alternates: { canonical: "/" },
-  icons: { icon: "/favicon.svg" },
-  openGraph: {
-    title,
+  title: { default: "Sayantan Chatterjee | Customer Success & AI at CleverTap", template: `%s | ${person.name}` },
+  ...card({
+    title: "Sayantan Chatterjee: customer success by day, AI builder by evening",
     description,
-    url: "/",
-    siteName: person.name,
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Portrait of Sayantan Chatterjee drawn in horizontal lines on yellow" }],
-    type: "website",
-    locale: "en_US",
+    path: "/",
+    image: { url: "/og-image.png", width: 1200, height: 630, alt: "Portrait of Sayantan Chatterjee drawn in horizontal lines on yellow" },
+  }),
+  authors: [{ name: person.name, url: person.site }],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/og-image.png"] },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
 };
 
 export const viewport: Viewport = { themeColor: "#ffc414", colorScheme: "light" };
 
-const ld = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: person.name,
-  url: person.site,
-  jobTitle: person.title,
-  worksFor: { "@type": "Organization", name: person.company },
-  description,
-  image: `${person.site}/sayantan.jpg`,
-  address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
-  sameAs: [person.linkedin, person.github],
-};
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={fonts} data-sky="day" suppressHydrationWarning>
-      <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

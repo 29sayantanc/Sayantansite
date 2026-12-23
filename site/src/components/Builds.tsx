@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { bench } from "@/content";
 import Clip from "./Clip";
 import Parrot from "./Parrot";
@@ -23,6 +24,7 @@ export default function Builds() {
               and can take the mouse and do it for you. Move your hand and control is yours again.
             </p>
             <p className="app-links">
+              <Link href="/athena">How Athena works</Link>
               <a href="https://github.com/29sayantanc/Athena" target="_blank" rel="noopener">Athena on GitHub</a>
               <span>Windows. Speech runs on your own PC.</span>
             </p>
@@ -61,6 +63,7 @@ export default function Builds() {
               own life. No cloud and no subscription. It works with the internet off.
             </p>
             <p className="app-links">
+              <Link href="/echo">How Echo works</Link>
               <a href="https://github.com/29sayantanc/Echo" target="_blank" rel="noopener">Echo on GitHub</a>
               <span>Open source, MIT licence.</span>
             </p>

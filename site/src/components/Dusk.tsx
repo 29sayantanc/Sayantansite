@@ -31,7 +31,8 @@ export default function Dusk() {
     let raf = 0;
     const run = () => {
       raf = 0;
-      const r = root.current!.getBoundingClientRect();
+      if (!root.current) return; // a last frame can land while leaving for another page
+      const r = root.current.getBoundingClientRect();
       const W = stage.current!.clientWidth;
       const H = stage.current!.clientHeight;
       // Screens scrolled since the stage filled the window; negative while it rises.

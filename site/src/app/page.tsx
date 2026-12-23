@@ -1,14 +1,17 @@
 import Builds from "@/components/Builds";
 import Dusk from "@/components/Dusk";
+import JsonLd from "@/components/JsonLd";
 import Key from "@/components/Key";
 import LinePortrait from "@/components/LinePortrait";
 import Nav from "@/components/Nav";
 import Work from "@/components/Work";
-import { person } from "@/content";
+import { description, person } from "@/content";
+import { homeLd } from "@/seo";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeLd(description)} />
       <Nav />
       <main>
         <section id="top" className="hero">
@@ -35,8 +38,8 @@ export default function Home() {
               {person.email}
             </a>
             <ul>
-              <li><a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-              <li><a href={person.github} target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href={person.linkedin} target="_blank" rel="me noopener">LinkedIn</a></li>
+              <li><a href={person.github} target="_blank" rel="me noopener">GitHub</a></li>
               <li><a href={person.resume}>Resume (PDF)</a></li>
             </ul>
           </div>
