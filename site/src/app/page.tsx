@@ -1,29 +1,54 @@
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import FeaturedProjects from "@/components/FeaturedProjects";
-import OtherProjects from "@/components/OtherProjects";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import SmoothCursor from "@/components/SmoothCursor";
-import PageLoader from "@/components/PageLoader";
+import Builds from "@/components/Builds";
+import Dusk from "@/components/Dusk";
+import Key from "@/components/Key";
+import LinePortrait from "@/components/LinePortrait";
+import Nav from "@/components/Nav";
+import Work from "@/components/Work";
+import { person } from "@/content";
 
 export default function Home() {
   return (
     <>
-      <PageLoader />
-      <SmoothCursor />
+      <Nav />
       <main>
-        <Navigation />
-        <Hero />
-        <About />
-        <Experience />
-        <FeaturedProjects />
-        <OtherProjects />
-        <Contact />
-        <Footer />
+        <section id="top" className="hero">
+          <LinePortrait eager alt="Sayantan Chatterjee, smiling, in a blue blazer and white shirt" />
+          <div className="hero-text">
+            <h1>
+              Sayantan <span>Chatterjee</span>
+            </h1>
+            <p className="hero-lead">
+              By day, I work in customer success and AI at CleverTap. In the evening, I build AI apps of my own.
+            </p>
+            <Key />
+          </div>
+        </section>
+        <Work />
+        <Dusk />
+        <Builds />
+        <section id="contact" className="contact">
+          <LinePortrait night alt="" />
+          <div className="contact-text">
+            <h2>Say hello.</h2>
+            <p>About AI in customer success, one of the apps, or something you want built.</p>
+            <a className="mail" href={`mailto:${person.email}`}>
+              {person.email}
+            </a>
+            <ul>
+              <li><a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href={person.github} target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href={person.resume}>Resume (PDF)</a></li>
+            </ul>
+          </div>
+        </section>
       </main>
+      <footer>
+        <p>&copy; {new Date().getFullYear()} Sayantan Chatterjee, Pune</p>
+        <p>
+          Set in <a href="https://ektype.in" target="_blank" rel="noopener">Ek Type&rsquo;s</a> Anek. The portrait is
+          drawn live, one line at a time.
+        </p>
+      </footer>
     </>
   );
 }

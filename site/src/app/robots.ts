@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://sayantan.site/sitemap.xml",
+    sitemap: "https://www.sayantan.site/sitemap.xml",
   };
 }
