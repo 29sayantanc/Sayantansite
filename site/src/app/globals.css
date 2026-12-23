@@ -133,6 +133,11 @@ h1 span { display: block; }
 .talk-line { max-width: 19em; line-height: 1.34; }
 .talk-line b { font-weight: 700; }
 .unsaid { opacity: 0.45; }
+.by-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .by-touch { display: inline; }
+  .by-mouse { display: none; }
+}
 
 /* Work */
 .work { position: relative; z-index: 1; padding-block: clamp(96px, 14vw, 210px) 0; }

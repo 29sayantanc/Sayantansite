@@ -248,10 +248,10 @@ export const bench: [name: string, what: string][] = [
 
 // Spoken intro, one continuous take. Timings are where each line starts and ends in it.
 export const captions: { from: number; to: number; text: string }[] = [
-  { from: 0.16, to: 1.41, text: "Hi, I’m Sayantan." },
-  { from: 1.54, to: 6.7, text: "By day, I help enterprise teams across India and Asia Pacific put AI to work." },
-  { from: 7.25, to: 9.97, text: "When the evening comes, I build AI of my own." },
-  { from: 10.47, to: 13.21, text: "My name actually means of the evening." },
-  { from: 13.68, to: 15.73, text: "So I suppose I never had a choice." },
-  { from: 15.97, to: 18, text: "Stay a while. And say hello." },
+  { from: 0.06, to: 1.31, text: "Hi, I’m Sayantan." },
+  { from: 1.44, to: 6.6, text: "By day, I help enterprise teams across India and Asia Pacific put AI to work." },
+  { from: 7.15, to: 9.87, text: "When the evening comes, I build AI of my own." },
+  { from: 10.37, to: 13.11, text: "My name actually means of the evening." },
+  { from: 13.58, to: 15.63, text: "So I suppose I never had a choice." },
+  { from: 15.87, to: 17.9, text: "Stay a while. And say hello." },
 ];

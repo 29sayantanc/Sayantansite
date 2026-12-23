@@ -4,14 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { captions } from "@/content";
 import { useVoice, voice } from "@/voice";
 
-// Behaves like F8 in Athena: hold to hear, or tap to keep it going.
+// Behaves like F8 in Athena: hold to hear, or tap to keep it going. On a touch
+// screen it is tap to play, tap to stop, because sound can only start on release.
 const HOLD = 350;
 
 export default function Key() {
-  const { playing, time } = useVoice();
+  const { playing, loading, time } = useVoice();
   const [down, setDown] = useState(false);
   const since = useRef(0);
   const wasPlaying = useRef(false);
+  const handled = useRef(-Infinity);
 
   const press = () => {
     if (since.current) return;
@@ -24,8 +26,15 @@ export default function Key() {
     if (!since.current) return;
     const held = performance.now() - since.current > HOLD;
     since.current = 0;
+    handled.current = performance.now();
     setDown(false);
     if (held || wasPlaying.current) voice.pause();
+  };
+  const toggle = () => {
+    handled.current = performance.now();
+    setDown(false);
+    if (voice.playing) voice.pause();
+    else voice.play();
   };
 
   useEffect(() => {
@@ -39,12 +48,13 @@ export default function Key() {
     window.addEventListener("keydown", kd);
     window.addEventListener("keyup", ku);
     window.addEventListener("blur", release);
-    const warm = setTimeout(() => voice.warm(), 2500);
+    if (document.readyState === "complete") voice.warm();
+    else window.addEventListener("load", voice.warm, { once: true });
     return () => {
       window.removeEventListener("keydown", kd);
       window.removeEventListener("keyup", ku);
       window.removeEventListener("blur", release);
-      clearTimeout(warm);
+      window.removeEventListener("load", voice.warm);
     };
   }, []);
 
@@ -62,10 +72,17 @@ export default function Key() {
         onPointerDown={(e) => {
           if (e.button) return;
           e.currentTarget.setPointerCapture(e.pointerId);
-          press();
+          if (e.pointerType === "mouse") press();
+          else setDown(true);
         }}
-        onPointerUp={release}
-        onPointerCancel={release}
+        onPointerUp={(e) => (e.pointerType === "mouse" ? release() : toggle())}
+        onPointerCancel={(e) => (e.pointerType === "mouse" ? release() : setDown(false))}
+        onTouchEnd={voice.unlock}
+        onClick={() => {
+          // Screen readers send a click with no press before it.
+          if (performance.now() - handled.current > 700) toggle();
+          else voice.unlock();
+        }}
         onContextMenu={(e) => e.preventDefault()}
         onKeyDown={(e) => {
           if ((e.key === " " || e.key === "Enter") && !e.repeat) {
@@ -78,11 +95,17 @@ export default function Key() {
         <span>F8</span>
       </button>
       <p className="talk-line" aria-live="off">
-        {started && line ? (
+        {loading ? (
+          "One moment…"
+        ) : started && line ? (
           <Spoken text={line.text} at={(time - line.from) / (line.to - line.from)} />
         ) : started ? null : (
           <>
-            <b>Hold to hear me.</b> It&rsquo;s my voice, cloned with an AI model on my own computer.
+            <b>
+              <span className="by-mouse">Hold</span>
+              <span className="by-touch">Tap</span> to hear me.
+            </b>{" "}
+            It&rsquo;s my voice, cloned with an AI model on my own computer.
           </>
         )}
       </p>
